@@ -75,8 +75,12 @@
         
         <script src="main.js"></script>
         <script>
-            var main = document.getElementById("main");
-            main.classList.add("loaded");
+            document.onreadystatechange = function () {
+                if(document.readyState === "complete"){
+                    var main = document.getElementById("main");
+                    main.classList.add("loaded");
+                }
+            };
         </script>
     </body>
 </html>
