@@ -27,7 +27,7 @@
     }
 }
 
-div#loader{
+.isloading div#loader{
     position: absolute;
     width: 60px;
     height: 60px;
@@ -38,7 +38,7 @@ div#loader{
     overflow: hidden;
 }
 
-#loader span{
+.isloading #loader span{
     height: 100%;
     width: 6px;
     background-color: black;
