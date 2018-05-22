@@ -75,14 +75,14 @@ body{
     letter-spacing: 1px;
 }
 
-.isloading main,
+/*.isloading main,
 .isloading footer{
     display: none;
 }
 
 .isloading{
     overflow: hidden;
-}
+}*/
 
 a{
     text-decoration: none;
