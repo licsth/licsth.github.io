@@ -77,9 +77,14 @@ body{
 
 a{
     text-decoration: none;
+    color: inherit;
+    opacity: .7;
+    transition: all .15s linear;
 }
 
-
+a:hover{
+    opacity: 1;
+}
 
 main{
     width: 100%;
@@ -244,12 +249,7 @@ footer{
 
 footer a{
     opacity: .5;
-    color: black;
     transition: all .2s linear;
-}
-
-footer a:hover{
-    opacity: 1;
 }
 
 /*.vis{
@@ -296,14 +296,14 @@ a.credit:hover .name{
     margin-right: 10px;
 }
 
-svg:hover{
+/*svg:hover{
     opacity: 1;
 }
 
 svg{
     opacity: .7;
-    transition: all .15s linear;
-}
+    
+}*/
 
 @keyframes appear{
     0%{
