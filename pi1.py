@@ -28,20 +28,20 @@ while True:
 	t = read_ser[read_ser.index("Time: ")+6:read_ser.index("ms")-1]
 	gyro = read_ser[read_ser.index("GyroData: ")+10:]
 
-    #Kamera
-    gyroData[] = gyro.split(";")
-    #Bedingung: Beschleunigung in z-Richtung
-    if(int(gyroData[2]) > 2){
-        # Grab the current time
-        currentTime = datetime.now()
-        # Creat file name for our picture
-        picTime = currentTime.strftime("%d.%m.%Y-%H:%M: %S")
-        completeFilePath = folder + picTime + '.jpg'
-        # Save picture with the Date as name
-        for filename in camera.capture_continuous(folder + 'picTime.jpg'):
-            # print('Captured %s' % filename)
-            sleep(0.3)
-    }
+	#Kamera
+	gyroData[] = gyro.split(";")
+	#Bedingung: Beschleunigung in z-Richtung
+	if(int(gyroData[2]) > 2){
+	# Grab the current time
+	currentTime = datetime.now()
+	# Creat file name for our picture
+	picTime = currentTime.strftime("%d.%m.%Y-%H:%M: %S")
+	completeFilePath = folder + picTime + '.jpg'
+	# Save picture with the Date as name
+	for filename in camera.capture_continuous(folder + 'picTime.jpg'):
+	    # print('Captured %s' % filename)
+	    sleep(0.3)
+	}
 
 	datei.write(datetime.datetime.now().strftime("%y-%m-%d %H:%M:%S")+";"+co2_1+";"+co2_2+";"+nox+";"+t+";"+gyro+"\n")
 	datei.flush()
