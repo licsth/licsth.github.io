@@ -5,11 +5,35 @@
         <link href="projectstyle.css" rel="stylesheet" type="text/css">
         <!--<link href="laoderStyle.css" rel="stylesheet" type="text/css">-->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="stuff.txt"></script>
         <script>
+        //var l = ["g", "https://www.google.com"];
+        var l = text.split(";");
+        /*function readTextFile(file)
+        {
+            var rawFile = new XMLHttpRequest();
+            rawFile.open("GET", file, false);
+            rawFile.onreadystatechange = function ()
+            {
+                if(rawFile.readyState === 4)
+                {
+                    if(rawFile.status === 200 || rawFile.status == 0)
+                    {
+                        var allText = rawFile.responseText;
+                        alert(allText);
+                    }
+                }
+            }
+            rawFile.send(null);
+        }*/
         var url_string = window.location.href;
         var url = new URL(url_string);
-        var c = url.searchParams.get("c");
-        window.location.replace("https://www.google.com");
+        var p = url.searchParams.get("p");
+        if(p){
+          var i = l.indexOf(p);
+          window.location.replace(l[i+1]);
+          //readTextFile("stuff.txt");
+        }
         </script>
         <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>-->
     </head>

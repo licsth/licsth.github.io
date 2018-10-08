@@ -1,0 +1,1 @@
+let text = `g;https://www.google.com;`;
