@@ -27,13 +27,16 @@
             rawFile.send(null);
         }*/
         var url_string = window.location.href;
-        var url = new URL(url_string);
-        var p = url.searchParams.get("p");
-        if(p){
+        var i = url_string.indexOf("?");
+        if(i > -1){
+          //var url = new URL(url_string);
+          //var p = url.searchParams.get("p");
+          var p = url_string.substring(i+1, url_string.length);
           var i = l.indexOf(p);
           window.location.replace(l[i+1]);
-          //readTextFile("stuff.txt");
+            //readTextFile("stuff.txt");
         }
+
         </script>
         <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>-->
     </head>
