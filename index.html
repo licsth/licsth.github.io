@@ -33,7 +33,9 @@
           //var p = url.searchParams.get("p");
           var p = url_string.substring(i+1, url_string.length);
           var i = l.indexOf(p);
-          window.location.replace(l[i+1]);
+          if(i > -1){
+            window.location.replace(l[i+1]);
+          }
             //readTextFile("stuff.txt");
         }
 
