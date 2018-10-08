@@ -1,1 +1,1 @@
-let text = 'g;https://www.google.com;me;licsth.me;inf;www.hansenberg.info;';
+let text = 'g;https://www.google.com;inf;https://www.hansenberg.info;';
