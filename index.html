@@ -5,10 +5,13 @@
         <link href="projectstyle.css" rel="stylesheet" type="text/css">
         <!--<link href="laoderStyle.css" rel="stylesheet" type="text/css">-->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        //Scripts: shortlinking
         <script src="stuff.txt"></script>
         <script>
         //var l = ["g", "https://www.google.com"];
         var l = text.split(";");
+        //Function to read .txt-file
+        //Doesn't work - workaround: include .txt-file as script
         /*function readTextFile(file)
         {
             var rawFile = new XMLHttpRequest();
@@ -29,6 +32,9 @@
         var url_string = window.location.href;
         var i = url_string.indexOf("?");
         if(i > -1){
+          //Get shortlink as search parameter p
+          //Too long - alternative: shortlink as search parameter name
+          //Doesn't work in Safari
           //var url = new URL(url_string);
           //var p = url.searchParams.get("p");
           var p = url_string.substring(i+1, url_string.length);
@@ -42,6 +48,7 @@
         </script>
         <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>-->
     </head>
+    //Main content of website
     <body class="isloading" id="body">
         <!--<div id="loader">
             <span></span>
