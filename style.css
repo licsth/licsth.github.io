@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&family=Roboto+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&family=Roboto+Mono&display=swap');
 
 body{
   background-color: #1d1f23;
@@ -76,7 +76,12 @@ a:hover{
 
 p{
   line-height: 1.8em;
-  /*font-family: Open Sans, sans-serif;*/
+
+}
+
+table, p{
+  font-family: Open Sans, sans-serif;
+  letter-spacing: 1px;
 }
 
 footer{
