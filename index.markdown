@@ -4,8 +4,8 @@
 
 layout: default
 permalink: /
+title: Webentwicklung Linda Thelen
 ---
-# About me
-Hi there, my name is Linda. I am a computer science student at <span class="purple">TU Darmstadt</span> / software engineer at <span class="purple">DICOS GmbH</span> in Darmstadt, Germany.
+Hallöchen Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
-I have a passion for coding, especially when it comes to web development and algorithms. Apart from that, I love music in any form. I participate in choir projects and play the piano.
+## Hallo

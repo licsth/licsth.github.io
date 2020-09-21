@@ -1,103 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&family=Roboto+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hind:wght@300;700&display=swap');
 
 body{
-  background-color: #1d1f23;
-  color: white;
-  font-family: Roboto Mono, monospace;
-  min-height: 93vh;
-  margin: 0;
+  background-color: #f2f6ed;
+  font-family: Hind, sans-serif;
+  font-weight: 300;
+  padding: 4em 0;
 }
 
-nav, nav ul, nav li{
-  background-color: #171717;
+h1, h2, h3{
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
-
-nav{
-  width: 17%;
-  min-width: 7em;
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100%;
-  padding: 2em 2em 2em 1em;
-  font-family: Roboto Mono, monospace;
+h1 small, h2 small, h3 small{
+  font-weight: 300;
 }
 
-.cyan, a{
-  color: #56b6c2;
+h2{
+  font-size: 1.75rem;
 }
 
-.blue{
-  color: #61afef;
-}
-
-.purple, h2{
-  color: #c678dd;
-}
-
-.green, h3{
-  color: #98c379;
-}
-
-.red{
-  color: #e06c75;
-}
-
-.yellow, h1{
-  color: #e5c07b;
-}
-
-main{
-  position: absolute;
-  top: 2em;
-  right: 10%;
-  width: 60%;
-  min-height: 93vh;
-}
-
-main div{
-  margin-bottom: 5em;
-}
-
-nav li, nav a{
-  list-style-type: none;
-  padding: .5em 0 .5em 0;
-  color: inherit;
-}
-
-a{
-  text-decoration: none;
-}
-
-a:hover{
-  color: white;
-}
-
-p{
-  line-height: 1.8em;
-
-}
-
-table, p{
-  font-family: Open Sans, sans-serif;
-  letter-spacing: 1px;
-}
-
-footer{
-  position: absolute;
-  bottom: 0;
-  font-size: .7em;
-}
-
-h2, h3, h4, h5, h6{
-  margin-top: 3em;
-}
-
-td{
-  padding: .3em .3em .3em .3em;
-}
-
-nav #icons{
-  font-size: 1.5em;
+h3{
+  font-size: 1.5rem;
 }
