@@ -1,8 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Roboto:wght@300&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Roboto:wght@300&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro&display=swap');
 
 main {
-  padding: 4em 0;
-  text-align: center;
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 80%;
+  left: 10%;
+}
+
+main div {
+  width: 49%;
+  margin: 0;
+  display: inline-block;
+  vertical-align: top;
 }
 
 body {
@@ -14,46 +25,24 @@ body {
 }
 
 .title {
-  margin-top: 3em;
+  position: fixed;
+  top: 45px;
+  left: 50px;
   width: 100%;
-  padding: 2em 3em;
-  /* background-color: lightblue; */
-}
-
-#block1{
-  background-color: #c9dee8;
-  transform: translateY(-100vh) rotate(-6deg);
-  top: 10em;
-}
-
-#block2 {
-  background-color: #d8e7ee;
-  transform: translateY(-100vh) rotate(6deg);
-  top: 75%;
-}
-
-#block3 {
-  /* background-color: #e6f0f4; */
-  transform: translateY(100vh) rotate(-6deg);
-  bottom: 50%;
-}
-
-#block1, #block2, #block3 {
-  z-index: -1;
-  width: 300%;
-  height: 100vh;
-  left: -100%;
-  /* top: 10em; */
-  position: absolute;
-  transform-origin: center;
 }
 
 .title h1 {
   font-size: 3em;
+  display: inline-block;
+  padding-right: 1em;
+}
+
+.title a{
+  display: inline-block;
 }
 
 h1, h2, h3, h4, h5 {
-  font-family: Oswald, sans-serif;
+  font-family: "Source Sans Pro", sans-serif;
   font-weight: normal;
 }
 
@@ -63,7 +52,7 @@ h2 {
 }
 
 * {
-  font-family: Roboto, sans-serif;
+  font-family: "Source Sans Pro", Roboto, sans-serif;
   font-weight: 300;
 }
 
@@ -74,20 +63,41 @@ h2 {
 }
 
 a, a:visited {
-  color: #2f596a;
+  color: #36597c;
 }
 
 a:hover, a:focus {
-  color: #1f3c47;
+  color: #2f4c6a;
+}
+
+#t1 {
+  position: fixed;
+  top: 0;
+  fill: #c9dee8;
+}
+
+#t2 {
+  position: fixed;
+  bottom: 0;
+  fill: #d8e7ee;
 }
 
 @media (max-width: 800px) {
 
-  #block1 {
-    top: 12em;
-  }
-
   body {
     font-size: 14px;
+  }
+
+  main {
+    width: 90%;
+    left: 5%;
+  }
+}
+
+@media (min-width: 1800px) {
+
+  main {
+    width: 70%;
+    left: 15%;
   }
 }
