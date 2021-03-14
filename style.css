@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro&display=swap');
 
 main {
-  position: fixed;
+  position: absolute;
   top: 50%;
   transform: translateY(-50%);
   width: 80%;
@@ -12,6 +12,7 @@ main {
 main div {
   width: 49%;
   margin: 0;
+  padding-right: 1em;
   display: inline-block;
   vertical-align: top;
 }
@@ -25,7 +26,7 @@ body {
 }
 
 .title {
-  position: fixed;
+  position: absolute;
   top: 45px;
   left: 50px;
   width: 100%;
@@ -71,18 +72,18 @@ a:hover, a:focus {
 }
 
 #t1 {
-  position: fixed;
+  position: absolute;
   top: 0;
   fill: #c9dee8;
 }
 
 #t2 {
-  position: fixed;
+  position: absolute;
   bottom: 0;
   fill: #d8e7ee;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 800px) and (min-width: 481px) {
 
   body {
     font-size: 14px;
@@ -100,4 +101,43 @@ a:hover, a:focus {
     width: 70%;
     left: 15%;
   }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+    min-height: 550px;
+    overflow-y: scroll;
+  }
+
+  main {
+    width: 86%;
+    left: 7%;
+    top: 220px;
+    transform: translateY(0);
+  }
+
+  .title {
+    top: 30px;
+  }
+
+  .title h1 {
+    display: block;
+  }
+
+  .title .icon {
+    margin: 0em .3em;
+  }
+
+  main div {
+    width: 100%;
+    padding-right: 0em;
+    display: block;
+  }
+
+  #t2 {
+    position: absolute;
+    fill: #d8e7ee;
+  }
+
 }
