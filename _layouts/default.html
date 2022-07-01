@@ -1,52 +1,94 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="dark">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-    <meta name="description" content="{{page.description}}"/>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1"
+    />
+    <meta name="description" content="{{page.description}}" />
     <title>{{page.title}}</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-    <link rel="stylesheet" href="/style.css">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
+      integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk"
+      crossorigin="anonymous"
+    />
+    <link href="/dist/output.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   </head>
-  <body>
-
-    <svg height="400" width="500" id="t1">
-      <polygon id="t1p"/>
-    </svg>
-    <svg height="400" width="500" id="t2">
-      <polygon id="t2p"/>
-    </svg>
-
-    <div class="title">
-      <h1>Linda Thelen</h1>
-      <a href="https://www.linkedin.com/in/linda-thelen-765b97151/"><span class="icon"><i class="fab fa-linkedin-in"></i></span></a>
-      <a href="mailto:info@linda-thelen.de"><span class="icon"><i class="fas fa-at"></i></span></a>
-      <a href="https://github.com/licsth"><span class="icon"><i class="fab fa-github"></i></span></a>
+  <body class="dark:bg-neutral-900">
+    <div class="p-10 grid grid-cols-2 mb-10">
+      <div class="text-4xl text-right">
+        <a
+          href="https://www.linkedin.com/in/linda-thelen-765b97151/"
+          class="inline"
+          ><span class="mr-3 text-amber-500"
+            ><i class="fab fa-linkedin-in"></i></span
+        ></a>
+        <a href="mailto:info@linda-thelen.de" class="inline"
+          ><span class="mr-3 text-amber-500"><i class="fas fa-at"></i></span
+        ></a>
+        <a href="https://github.com/licsth" class="inline"
+          ><span class="mr-3 text-amber-500"><i class="fab fa-github"></i></span
+        ></a>
+      </div>
     </div>
 
-    <main>
-      <div>
-        <h2>Education</h2>
-        <ul>
-          <li>04/2021 - present: B. Sc. Mathematics at TU Darmstadt</li>
-          <li>10/2019 - present: B. Sc. Computer Science at TU Darmstadt</li>
-        </ul>
+    <main class="px-10 py-20 grid gap-y-36">
+      <div class="w-full relative">
+        <div
+          class="rounded-full w-60 h-60 absolute bg-pink-500 -top-20 left-0 lg:left-1/4 mix-blend-multiply dark:mix-blend-normal opacity-70 blur-0"
+        ></div>
+        <div
+          class="rounded-full w-60 h-60 absolute bg-purple-500 -top-20 right-0 lg:right-1/4 mix-blend-multiply dark:mix-blend-normal opacity-70 blur-0"
+        ></div>
+        <div
+          class="rounded-full w-60 h-60 absolute bg-amber-500 -top-20 left-1/2 -translate-x-1/2 mix-blend-multiply dark:mix-blend-normal opacity-70 blur-0"
+        ></div>
+        <div
+          class="p-4 max-w-xl mx-auto bg-white dark:bg-gray-200 w-full rounded-xl relative"
+        >
+          <h2 class="text-2xl">Education</h2>
+          <ul>
+            <li>04/2021 - present: B. Sc. Mathematics at TU Darmstadt</li>
+            <li>10/2019 - present: B. Sc. Computer Science at TU Darmstadt</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h2>Experience</h2>
-        <ul>
-          <li>03/2020 - present: Software Engineer at DICOS GmbH Darmstadt</li>
-          <li>09/2020 - present: Freelance web developer</li>
-        </ul>
+      <div class="w-full relative">
+        <div
+          class="rounded-full w-60 h-60 absolute bg-sky-500 -top-20 left-0 lg:left-1/4 mix-blend-multiply dark:mix-blend-normal opacity-70 blur-3xl"
+        ></div>
+        <div
+          class="rounded-full w-60 h-60 absolute bg-indigo-500 -top-20 right-0 lg:right-1/4 dark:mix-blend-normal mix-blend-multiply opacity-70 blur-3xl"
+        ></div>
+        <div
+          class="rounded-full w-60 h-60 absolute bg-teal-500 -top-20 left-1/2 -translate-x-1/2 dark:mix-blend-normal mix-blend-multiply opacity-70 blur-3xl"
+        ></div>
+        <div
+          class="p-4 max-w-xl bg-white dark:bg-gray-200 mx-auto w-full rounded-xl relative"
+        >
+          <h2 class="text-2xl">Experience</h2>
+          <ul>
+            <li>
+              03/2020 - present: Software Engineer at DICOS GmbH Darmstadt
+            </li>
+            <li>09/2020 - present: Freelance web developer</li>
+          </ul>
+        </div>
       </div>
-    {{content}}
     </main>
 
-    <script src="https://kit.fontawesome.com/2463c30150.js" crossorigin="anonymous"></script>
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
+    <script
+      src="https://kit.fontawesome.com/2463c30150.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+      integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+      crossorigin="anonymous"
+    ></script>
     <script src="/main.js"></script>
   </body>
 </html>

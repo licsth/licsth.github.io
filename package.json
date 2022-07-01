@@ -1,0 +1,22 @@
+{
+  "name": "licsth.github.io",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "tailwind": "npx tailwindcss -i ./style.css -o ./dist/output.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/licsth/licsth.github.io.git"
+  },
+  "author": "licsth",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/licsth/licsth.github.io/issues"
+  },
+  "homepage": "https://github.com/licsth/licsth.github.io#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.1.4"
+  }
+}
