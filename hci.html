@@ -1,0 +1,57 @@
+<html>
+  <head>
+    <title>Test</title>
+  </head>
+  <body>
+    <h1 id="heading"></h1>
+  </body>
+  <script>
+    // Get the heading element
+    var heading = document.getElementById("heading");
+    heading.innerHTML = "Starting up...";
+    // Check if the device supports the Vibration API
+    if ("vibrate" in navigator) {
+      window.addEventListener("click", function () {
+        console.log("vibrate");
+        navigator.vibrate(200);
+      });
+      heading.innerHTML = "Vibration API supported!";
+      // Define the threshold for device motion
+      var motionThreshold = 10; // Adjust this value as per your requirement
+      const acl = new Accelerometer({ frequency: 60 });
+      acl.addEventListener("reading", () => {
+        console.log(`Acceleration along the X-axis ${acl.x}`);
+        if (acl.x > 1) {
+          console.log("vibrate");
+          navigator.vibrate(500);
+        }
+        console.log(`Acceleration along the Y-axis ${acl.y}`);
+        console.log(`Acceleration along the Z-axis ${acl.z}`);
+      });
+      acl.start();
+      // Function to handle device motion
+      function handleDeviceMotion(event) {
+        console.log("moving!");
+        // Get the acceleration values from the event
+        var acceleration = event.accelerationIncludingGravity;
+
+        // Calculate the magnitude of acceleration
+        var accelerationMagnitude = Math.sqrt(
+          Math.pow(acceleration.x, 2) +
+            Math.pow(acceleration.y, 2) +
+            Math.pow(acceleration.z, 2)
+        );
+
+        // Check if the magnitude exceeds the threshold
+        if (accelerationMagnitude > motionThreshold) {
+          // Vibrate the device for 200 milliseconds
+          navigator.vibrate(200);
+        }
+      }
+      // Add event listener for device motion
+      window.addEventListener("devicemotion", handleDeviceMotion);
+    } else {
+      heading.innerHTML = "Device vibration not supported";
+    }
+  </script>
+</html>
