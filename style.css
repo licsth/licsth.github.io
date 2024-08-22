@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.iframe-hoverable iframe {
+  display: none;
+}
+.iframe-hoverable:hover iframe {
+  display: block;
+}
