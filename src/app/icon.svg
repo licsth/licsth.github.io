@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A small, non-convex TSP tour in the site's calm green-blue (sea-600 / sea-50) -->
+  <rect width="32" height="32" rx="8" fill="#447c81"/>
+  <polygon points="7,7 21,6 18,14 26,21 12,26 6,17" fill="none" stroke="#eef9fa" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#eef9fa">
+    <circle cx="7" cy="7" r="2.6"/>
+    <circle cx="21" cy="6" r="2.6"/>
+    <circle cx="18" cy="14" r="2.6"/>
+    <circle cx="26" cy="21" r="2.6"/>
+    <circle cx="12" cy="26" r="2.6"/>
+    <circle cx="6" cy="17" r="2.6"/>
+  </g>
+</svg>

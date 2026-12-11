@@ -1,2 +1,17 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+  /* Calm, desaturated green-blue accent */
+  --color-sea-50: oklch(97.5% 0.012 200);
+  --color-sea-200: oklch(90% 0.03 200);
+  --color-sea-300: oklch(84% 0.045 200);
+  --color-sea-400: oklch(74% 0.055 200);
+  --color-sea-500: oklch(64% 0.06 200);
+  --color-sea-600: oklch(55% 0.06 202);
+  --color-sea-700: oklch(46% 0.055 204);
+  --color-sea-800: oklch(38% 0.045 205);
+  --color-sea-900: oklch(30% 0.035 206);
+}
