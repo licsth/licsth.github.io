@@ -14,4 +14,14 @@
   --color-sea-700: oklch(46% 0.055 204);
   --color-sea-800: oklch(38% 0.045 205);
   --color-sea-900: oklch(30% 0.035 206);
+
+  /* Restaurants subpage (/restaurants) */
+  --color-cream: #fff7ea;
+  --color-cream-dark: #f6ead3;
+  --color-ink: #2a211c;
+  --color-tomato: #ff6b4a;
+  --color-peach: #ffb38a;
+  --color-mustard: #ffd25e;
+  --color-mint: #8fe3b8;
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
 }
