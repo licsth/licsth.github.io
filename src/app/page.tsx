@@ -1,4 +1,5 @@
 // Rough draft: all content below is placeholder and needs filling in.
+import { Fragment } from "react";
 import Image from "next/image";
 import TopicTag, { type Topic } from "@/components/TopicTag";
 
@@ -11,46 +12,93 @@ const links = [
 ];
 
 // From dblp: https://dblp.org/pid/420/9916.html
+// The title links to the first venue that has an href.
 const publications: {
   title: string;
   authors: string;
-  venue: string;
-  href: string;
+  venues: { name: string; href?: string }[];
   topics: Topic[];
 }[] = [
   {
+    title: "Tight Bounds for Non-Clairvoyant Service with Delay on the Line",
+    authors:
+      "Marcin Bienkowski, Martin Böhm, Yann Disser, Jiří Sgall, Linda Thelen",
+    venues: [
+      {
+        name: "arXiv preprint, 2026",
+        href: "https://doi.org/10.48550/arXiv.2612.26361",
+      },
+    ],
+    topics: ["OSD"],
+  },
+  {
+    title: "Cumulative Incremental Maximization of Decreasing Sequences",
+    authors: "Julian Born, Yann Disser, Maximilian J. Stahlberg, Linda Thelen",
+    venues: [
+      // Proceedings not yet published: add the DOI here once they are.
+      { name: "WAOA 2026 (to appear)" },
+      {
+        name: "arXiv preprint",
+        href: "https://doi.org/10.48550/arXiv.2612.24552",
+      },
+    ],
+    topics: ["Incremental"],
+  },
+  {
     title: "Tight Weighted Paging with Delay via Mirror Descent",
     authors: "Julian Born, Yann Disser, Linda Thelen",
-    venue: "arXiv preprint, 2026",
-    href: "https://doi.org/10.48550/arXiv.2610.24655",
+    venues: [
+      {
+        name: "arXiv preprint, 2026",
+        href: "https://doi.org/10.48550/arXiv.2610.24655",
+      },
+    ],
     topics: ["Paging", "OSD"],
   },
   {
     title:
       "Two Holes Make a Difference: Deterministic Paging with Delay and Deadlines",
     authors: "Darya Melnyk, Linda Thelen, Yuyi Wang",
-    venue: "arXiv preprint, 2026",
-    href: "https://doi.org/10.48550/arXiv.2610.18767",
+    venues: [
+      {
+        name: "arXiv preprint, 2026",
+        href: "https://doi.org/10.48550/arXiv.2610.18767",
+      },
+    ],
     topics: ["Paging", "OSD"],
   },
   {
     title: "Improved Bounds for Online TSP on the Half-Line",
     authors: "Júlia Baligács, Yann Disser, Linda Thelen",
-    venue: "SWAT 2026",
-    href: "https://doi.org/10.4230/LIPIcs.SWAT.2026.4",
+    venues: [
+      { name: "SWAT 2026", href: "https://doi.org/10.4230/LIPIcs.SWAT.2026.4" },
+      {
+        name: "arXiv preprint",
+        href: "https://doi.org/10.48550/arXiv.2611.24385",
+      },
+    ],
     topics: ["TSP"],
   },
   {
     title:
       "A Tight Lower Bound for Online Service with Deadlines and Lazy Server",
     authors: "Yann Disser, Linda Thelen",
-    venue: "ISAAC 2025",
-    href: "https://doi.org/10.4230/LIPIcs.ISAAC.2025.26",
+    venues: [
+      {
+        name: "ISAAC 2025",
+        href: "https://doi.org/10.4230/LIPIcs.ISAAC.2025.26",
+      },
+    ],
     topics: ["OSD"],
   },
 ];
 
-const events: { name: string; year: number; place: string; description?: string }[] = [
+const events: {
+  name: string;
+  year: number;
+  place: string;
+  description?: string;
+}[] = [
   { name: "ADFOCS", year: 2025, place: "Saarbrücken, DE" },
   { name: "Algorithms ∩ ML PhD School", year: 2025, place: "Odense, DK" },
   {
@@ -102,6 +150,9 @@ function Section({
 const linkClass =
   "font-medium text-sea-700 underline decoration-sea-300 decoration-2 underline-offset-4 transition hover:decoration-sea-600 dark:text-sea-300 dark:decoration-sea-700 dark:hover:decoration-sea-300";
 
+const venueLinkClass =
+  "text-sea-700 transition hover:text-sea-500 dark:text-sea-300 dark:hover:text-sea-200";
+
 export default function Home() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-16 text-slate-800 dark:text-slate-200">
@@ -119,8 +170,8 @@ export default function Home() {
             >
               Yann Disser
             </a>
-            &apos;s group, working on online optimization. When I&apos;m not doing math, I build small
-            games and other things for the browser.
+            &apos;s group, working on online optimization. When I&apos;m not
+            doing math, I build small games and other things for the browser.
           </p>
           <div className="mt-6 flex gap-3">
             {links.map((l) => (
@@ -152,26 +203,50 @@ export default function Home() {
 
       <Section title="Publications">
         <ul className="space-y-4">
-          {publications.map((p) => (
-            <li key={p.title}>
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkClass}
-                >
-                  {p.title}
-                </a>
-                {p.topics.map((t) => (
-                  <TopicTag key={t} topic={t} />
-                ))}
-              </div>
-              <div className="text-sm text-slate-500 dark:text-slate-400">
-                {p.authors} · {p.venue}
-              </div>
-            </li>
-          ))}
+          {publications.map((p) => {
+            const titleHref = p.venues.find((v) => v.href)?.href;
+            return (
+              <li key={p.title}>
+                <div className="flex flex-wrap items-center gap-2">
+                  {titleHref ? (
+                    <a
+                      href={titleHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      {p.title}
+                    </a>
+                  ) : (
+                    <span className="font-medium">{p.title}</span>
+                  )}
+                  {p.topics.map((t) => (
+                    <TopicTag key={t} topic={t} />
+                  ))}
+                </div>
+                <div className="text-sm text-slate-500 dark:text-slate-400">
+                  {p.authors}
+                  {p.venues.map((v) => (
+                    <Fragment key={v.name}>
+                      {" · "}
+                      {v.href ? (
+                        <a
+                          href={v.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={venueLinkClass}
+                        >
+                          {v.name}
+                        </a>
+                      ) : (
+                        v.name
+                      )}
+                    </Fragment>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </Section>
 
